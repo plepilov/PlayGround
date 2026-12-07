@@ -1,29 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace MessageParser
 {
     public class MessageParser
     {
-        private static string[] result = new [] {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""};
-        public static string[] Parse(string message)
-        {
-            var index = 0;
-            foreach (var item in message.Split())
-            {
-                result[index] = item;
-            }
+        public static string[] Parse(string message) => message.Split();
 
-            return result;
-        }
-        
         public static string[] ParseSpan(string message)
         {
             var value = message.AsSpan();
+            var result = new string[value.Count(' ') + 1];
             var index = 0;
             foreach (var segment in value.Split(' '))
             {
-                result[index] = value[segment].ToString();
+                result[index++] = value[segment].ToString();
             }
 
             return result;
